@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f8f9eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Essai cuisine">
+<title>Essai cuisine</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-180.png">
+<link rel="stylesheet" href="essai.css">
+<script>document.documentElement.dataset.theme = localStorage.getItem('essai-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair');</script>
+</head>
+<body>
+<header><p class="marque">Essai cuisine</p><button class="bouton" id="theme" type="button"></button></header>
+<p id="alerte" role="status" hidden></p>
+<main>
+  <section id="courses">
+    <h1>Courses</h1>
+    <p class="discret">Liste inventée. Touche un produit quand il est dans le panier.</p>
+    <form id="ajout"><label for="article" class="invisible">Produit à ajouter</label><input id="article" placeholder="2 boîtes de tomates" autocomplete="off" enterkeyhint="done"><button class="bouton fort">Ajouter</button></form>
+    <ul id="liste"></ul>
+  </section>
+  <section id="recette" hidden>
+    <h1>Riz sauté</h1>
+    <p class="discret">Recette inventée. L’écran doit rester allumé.</p>
+    <p class="geant" id="numero" aria-hidden="true"></p>
+    <p class="etape" id="etape" aria-live="polite"></p>
+    <div class="deux"><button class="bouton fort" id="avant" type="button">Avant</button><button class="bouton fort plein" id="apres" type="button">Suivant</button></div>
+    <p class="discret" id="eveil"></p>
+  </section>
+  <section id="photo" hidden>
+    <h1>Photo</h1>
+    <p class="discret">Photographie un objet sans importance. L’image reste dans le téléphone.</p>
+    <label class="bouton fort plein">Prendre une photo<input id="prendre" type="file" accept="image/*" capture="environment"></label>
+    <label class="bouton fort">Choisir une photo<input id="choisir" type="file" accept="image/*"></label>
+    <p id="mesure" role="status"></p>
+    <img id="image" alt="Dernière photo gardée" hidden>
+  </section>
+  <section id="bilan" hidden>
+    <h1>Bilan</h1>
+    <ul id="points"></ul>
+    <button class="bouton fort plein" id="copier" type="button">Copier le bilan</button>
+    <p class="discret" id="copie" role="status">Colle-le ensuite dans la discussion avec Claude.</p>
+    <textarea id="texte" readonly rows="10" aria-label="Texte du bilan"></textarea>
+  </section>
+</main>
+<nav aria-label="Écrans"><button data-ecran="courses" type="button">Courses</button><button data-ecran="recette" type="button">Recette</button><button data-ecran="photo" type="button">Photo</button><button data-ecran="bilan" type="button">Bilan</button></nav>
+<script type="module" src="essai.js"></script>
+</body>
+</html>
