@@ -1,4 +1,5 @@
-// Page d'essai : ce que le téléphone sait faire, sans compte et sans rien envoyer. Tout est inventé.
+// Page d'essai : ce que le téléphone sait faire. Tout est inventé. Seul l'écran Drive envoie quelque chose, après un clic.
+import { demarrerDrive, retour } from './drive.js';
 import { donneesVides } from './js/modele.js';
 import { ajouter, texteLigne } from './js/courses.js';
 import { cuisineNette, recetteNette } from './js/recettes.js';
@@ -61,6 +62,7 @@ if (photos.length) $('mesure').textContent = `Photos retrouvées à l’ouvertur
 
 // ---- ce que le téléphone permet
 const icone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const drive = await demarrerDrive({ lire, garder, jour, icone });
 const reseau = await fetch(`reseau.txt?${Date.now()}`, { cache: 'no-store' }).then((r) => r.ok, () => false);
 const journal = await lire('journal') ?? []; journal.push({ le: Date.now(), icone, reseau }); await garder('journal', journal);
 const protege = await (navigator.storage?.persist?.() ?? Promise.resolve(null)).catch(() => null);
@@ -84,7 +86,7 @@ function points() {
     ['Ouverte depuis l’icône', icone ? 'oui' : 'non'], ['Copie prête pour ouvrir sans réseau', copie], ['Ouvertures sans réseau', `${hors.length}${hors.length ? `, la dernière le ${jour(hors.at(-1).le)}` : ''}`],
     ['Premier essai', `${jour(journal[0].le)}, ${journal.length} ouverture${journal.length > 1 ? 's' : ''}`], ['Protégé contre l’effacement automatique', protege === null ? 'inconnu' : protege ? 'oui' : 'non'],
     ['Place permise', place.quota ? `${Math.round(place.quota / 1e9)} Go` : 'inconnue'], ['Photos retrouvées à l’ouverture', `${relues} sur ${photos.filter((p) => p.le < journal.at(-1).le).length}`],
-    ...photos.slice(-4).map((p, i) => [`Photo ${photos.length - Math.min(4, photos.length) + i + 1}, ${p.source}`, direPhoto(p)]), ['Écran gardé allumé', eveil], ['Réunion avec un PC inventé', reunion], ['Système', `iOS ${ios ?? '?'}, Safari ${v ?? '?'}`],
+    ...photos.slice(-4).map((p, i) => [`Photo ${photos.length - Math.min(4, photos.length) + i + 1}, ${p.source}`, direPhoto(p)]), ['Écran gardé allumé', eveil], ['Réunion avec un PC inventé', reunion], ...drive.points(), ['Système', `iOS ${ios ?? '?'}, Safari ${v ?? '?'}`],
   ];
 }
 function bilan() {
@@ -96,11 +98,11 @@ $('copier').onclick = async () => { try { await navigator.clipboard.writeText($(
 // ---- les écrans et l'aspect
 function aller(ecran) {
   for (const s of document.querySelectorAll('section')) s.hidden = s.id !== ecran; for (const b of document.querySelectorAll('nav button')) b.toggleAttribute('aria-current', b.dataset.ecran === ecran);
-  scrollTo(0, 0); if (ecran === 'recette') allumer(); else { veille?.release(); veille = null; } if (ecran === 'bilan') bilan();
+  scrollTo(0, 0); if (ecran === 'recette') allumer(); else { veille?.release(); veille = null; } if (ecran === 'drive') drive.ouvrir(); if (ecran === 'bilan') bilan();
 }
 for (const b of document.querySelectorAll('nav button')) b.onclick = () => aller(b.dataset.ecran);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) allumer(); });
 const aspect = (t) => { document.documentElement.dataset.theme = t; $('theme').textContent = t === 'sombre' ? 'Clair' : 'Sombre'; document.querySelector('meta[name="theme-color"]').content = t === 'sombre' ? '#17180f' : '#f8f9eb'; };
 aspect(document.documentElement.dataset.theme);
 $('theme').onclick = () => { const t = document.documentElement.dataset.theme === 'sombre' ? 'clair' : 'sombre'; localStorage.setItem('essai-theme', t); aspect(t); };
-dessinerListe(); etape(); aller('courses');
+dessinerListe(); etape(); aller(retour ? 'drive' : 'courses');

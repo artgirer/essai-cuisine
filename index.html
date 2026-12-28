@@ -40,6 +40,14 @@
     <p id="mesure" role="status"></p>
     <img id="image" alt="Dernière photo gardée" hidden>
   </section>
+  <section id="drive" hidden>
+    <h1>Drive</h1>
+    <p class="discret">Un petit fichier inventé part dans ton Google Drive, puis la page le relit. Elle ne voit que les fichiers qu’elle crée.</p>
+    <button class="bouton fort plein" id="drive-page" type="button" disabled>Façon 1 : page Google</button>
+    <button class="bouton fort" id="drive-fenetre" type="button" disabled>Façon 2 : fenêtre Google</button>
+    <p id="etat-drive" role="status"></p>
+    <p class="discret">Le résultat s’ajoute au bilan.</p>
+  </section>
   <section id="bilan" hidden>
     <h1>Bilan</h1>
     <ul id="points"></ul>
@@ -48,7 +56,7 @@
     <textarea id="texte" readonly rows="10" aria-label="Texte du bilan"></textarea>
   </section>
 </main>
-<nav aria-label="Écrans"><button data-ecran="courses" type="button">Courses</button><button data-ecran="recette" type="button">Recette</button><button data-ecran="photo" type="button">Photo</button><button data-ecran="bilan" type="button">Bilan</button></nav>
+<nav aria-label="Écrans"><button data-ecran="courses" type="button">Courses</button><button data-ecran="recette" type="button">Recette</button><button data-ecran="photo" type="button">Photo</button><button data-ecran="drive" type="button">Drive</button><button data-ecran="bilan" type="button">Bilan</button></nav>
 <script type="module" src="essai.js"></script>
 </body>
 </html>

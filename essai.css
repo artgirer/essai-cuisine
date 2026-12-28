@@ -36,7 +36,8 @@ form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
 #points li { border-bottom: 1px solid var(--t); padding: 11px 0; }
 #points b { display: block; font-size: 20px; }
 textarea { width: 100%; font: 400 16px/1.4 'Hanken Grotesk', sans-serif; color: var(--d); background: none; border: 1px solid var(--t); padding: 10px; }
+#etat-drive { font-size: 20px; font-weight: 600; overflow-wrap: anywhere; }
 #alerte { background: var(--e); color: var(--f); padding: 12px 18px; }
-nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--f); border-top: 1.5px solid var(--e); padding-bottom: env(safe-area-inset-bottom); }
-nav button { font: 600 17px 'Hanken Grotesk', sans-serif; min-height: 64px; padding: 0; color: inherit; background: none; border: 0; }
+nav { position: fixed; inset: auto 0 0; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--f); border-top: 1.5px solid var(--e); padding-bottom: env(safe-area-inset-bottom); }
+nav button { font: 600 16px 'Hanken Grotesk', sans-serif; min-height: 64px; padding: 0; color: inherit; background: none; border: 0; }
 nav button[aria-current] { background: var(--e); color: var(--f); }
